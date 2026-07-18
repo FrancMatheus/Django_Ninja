@@ -1,12 +1,5 @@
 from ninja import NinjaAPI
-from .models import Turma, Room
+from school.routes.school import router
 
-api = NinjaAPI()
-
-@api.get('/salas/alunos')
-def list_class(request):
-    return Turma.objects.all()
-
-@api.post('/salas/nova_sala')
-def new_class(request):
-    ...
+api = NinjaAPI(title='Foda')
+api.add_router('/school', router, tags=['School'])

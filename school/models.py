@@ -7,10 +7,10 @@ class Room(models.Model):
     def __str__(self):
         return f'{self.year} - {self.room}'
     
-class Turma(models.Model):
+class Students(models.Model):
     name: str = models.CharField(max_length=50, null=False, blank=False)
-    registracion = models.CharField(max_length=20, unique=True, blank=False)
-    id = models.ForeignKey(Room,  primary_key=True, on_delete=models.PROTECT, related_name='students')
+    registration: str = models.CharField(max_length=20, unique=True, blank=False)
+    room = models.ForeignKey(Room, on_delete=models.CASCADE, related_name='students')
 
     def __str__(self):
         return self.name

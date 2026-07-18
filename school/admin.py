@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Room, Turma
+from .models import Room, Students
 
 admin.site.register(Room)
-admin.site.register(Turma)
+admin.site.register(Students)
